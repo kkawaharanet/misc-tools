@@ -38,6 +38,7 @@
   "flatList": "フラット",
   "generate": "生成する",
   "getTheDesktopEdition": "デスクトップアプリを入手する",
+  "height": "高さ",
   "hexConverter": "Hex Converter",
   "hexConverterDescription": "このツールは16進数の値を変換する。",
   "hexadecimal": "16進数",
@@ -57,6 +58,7 @@
   "japaneseYearNumber": "年号",
   "jsonSorter": "JSON Sorter",
   "jsonSorterDescription": "このツールはJSONをソートする。仕様として、設定にかかわらず数値のキー(例:\"0\": \"something\")は並びが変わる。",
+  "keepAspectRatioHint": "幅・高さの片方を空欄にすると縦横比を維持する",
   "kkawaharanet": "kkawahara.net",
   "largeAToZ": "A-Z",
   "length": "長さ",
@@ -79,6 +81,7 @@
   "safelinkRemover": "Safelink Remover",
   "safelinkRemoverDescription": "このツールはOutlookのURL置換を元に戻す。",
   "search": "検索",
+  "size": "サイズ",
   "slashConverter": "SlashConverter",
   "slashConverterDescription": "このツールはスラッシュ記号を変換する。",
   "slashToBackSlash": "\"/\" → \"\\\"",
@@ -102,5 +105,6 @@
   "uuidGeneratorDescription": "このツールはUUIDを生成する。",
   "uuidVersion": "UUIDバージョン",
   "westernCalender": "西暦",
+  "width": "幅",
   "zeroToNine": "0-9"
 }

@@ -28,6 +28,53 @@ export function getDirectoryName(filePath: string, windows?: boolean) {
     .join(windows ? "\\" : "/");
 }
 
+export type SizeOption =
+  | { mode: "scale"; scale: number }
+  | { mode: "size"; width?: number; height?: number };
+
+function isPositive(value: number | undefined): value is number {
+  return value !== undefined && Number.isFinite(value) && value > 0;
+}
+
+/**
+ * 出力サイズを計算する
+ * 幅・高さの片方のみ指定された場合は縦横比を維持する
+ * @param originalWidth 元の幅
+ * @param originalHeight 元の高さ
+ * @param option サイズ指定
+ * @returns 出力サイズ
+ */
+export function calculateSize(
+  originalWidth: number,
+  originalHeight: number,
+  option: SizeOption,
+): { width: number; height: number } {
+  if (option.mode === "scale") {
+    const scale = isPositive(option.scale) ? option.scale : 1;
+    return {
+      width: Math.round(originalWidth * scale),
+      height: Math.round(originalHeight * scale),
+    };
+  }
+  const { width, height } = option;
+  if (isPositive(width) && isPositive(height)) {
+    return { width: Math.round(width), height: Math.round(height) };
+  }
+  if (isPositive(width)) {
+    return {
+      width: Math.round(width),
+      height: Math.round((originalHeight * width) / originalWidth),
+    };
+  }
+  if (isPositive(height)) {
+    return {
+      width: Math.round((originalWidth * height) / originalHeight),
+      height: Math.round(height),
+    };
+  }
+  return { width: originalWidth, height: originalHeight };
+}
+
 export class Svg {
   constructor(
     public readonly name: string,
@@ -43,13 +90,13 @@ export class Svg {
    * オブジェクトを生成する
    * @param name ファイル名
    * @param text SVGテキスト
-   * @param scale 倍率
+   * @param sizeOption サイズ指定(倍率または縦横サイズ)
    * @returns オブジェクト
    */
   public static async create(
     name: string,
     text: string,
-    scale = 1,
+    sizeOption: SizeOption = { mode: "scale", scale: 1 },
   ): Promise<Svg> {
     return new Promise((resolve) => {
       const blob = new Blob([text], { type: "image/svg+xml" });
@@ -57,8 +104,13 @@ export class Svg {
       const canvas = document.createElement("canvas");
       const image = new Image();
       image.onload = () => {
-        canvas.width = image.width * scale;
-        canvas.height = image.height * scale;
+        const { width, height } = calculateSize(
+          image.width,
+          image.height,
+          sizeOption,
+        );
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext("2d")!;
         ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
         const pngUrl = canvas.toDataURL("image/png");

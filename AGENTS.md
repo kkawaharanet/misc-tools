@@ -17,3 +17,7 @@
 CICDパイプラインの変更が必要な場合、以下を編集すること。
 
 - `.gitea/workflows/workflow.yml`
+
+## 開発手順
+
+コードを変更した後は`npm run test`を実行し、テストOKを確認すること。

@@ -13,3 +13,23 @@
   padding: var(--space-3);
   border-bottom: 1px solid var(--gray-4);
 }
+
+.preview {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.size {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  padding: 0 var(--space-1);
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-1);
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: rgb(0 0 0 / 60%);
+  border-radius: var(--radius-1);
+}
