@@ -19,7 +19,7 @@ export function getFileNameWithoutExtension(filePath: string) {
   if (!fileName.includes(".")) {
     return fileName;
   }
-  return fileName.split(".")[0];
+  return fileName.slice(0, fileName.lastIndexOf("."));
 }
 
 export function getDirectoryName(filePath: string, windows?: boolean) {
@@ -59,6 +59,13 @@ export function calculateSize(
   const { width, height } = option;
   if (isPositive(width) && isPositive(height)) {
     return { width: Math.round(width), height: Math.round(height) };
+  }
+  // 元サイズが不明(0など)な場合は縦横比を計算できないため、指定値で正方形にする
+  const hasAspectRatio =
+    isPositive(originalWidth) && isPositive(originalHeight);
+  if (!hasAspectRatio && (isPositive(width) || isPositive(height))) {
+    const side = Math.round((isPositive(width) ? width : height)!);
+    return { width: side, height: side };
   }
   if (isPositive(width)) {
     return {
